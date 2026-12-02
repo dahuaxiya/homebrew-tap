@@ -1,8 +1,8 @@
 class PelicanBench < Formula
   desc "Benchmark model endpoints locally with a web UI and CLI"
   homepage "https://github.com/dahuaxiya/pelican-bench"
-  url "https://github.com/dahuaxiya/pelican-bench/releases/download/v0.6.2/pelican-bench-0.6.2.tgz"
-  sha256 "e4db15440c282abe5b3448eeae2a176c3104c06e6e75f09302ae1428735a159a"
+  url "https://github.com/dahuaxiya/pelican-bench/releases/download/v0.6.3/pelican-bench-0.6.3.tgz"
+  sha256 "235099fe95bf1c3bbadf6a09306a0b8ee044874064c1f81339c46e76a1056cc3"
   license "MIT"
 
   depends_on "python@3.13"
