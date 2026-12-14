@@ -26,6 +26,8 @@ jobs:
           # Clone the checked-out revision, so a concurrent release cannot change the formula under test.
           brew tap dahuaxiya/tap "$GITHUB_WORKSPACE"
           formula=dahuaxiya/tap/pelican-bench
+          # Only trust this checkout's formula on the disposable runner, not the whole tap.
+          brew trust --formula "$formula"
           # Read the checked-out formula's version so bottles never point to a previous release.
           version="$(brew info --json=v2 "$formula" | jq -er '.formulae[0].versions.stable')"
           brew install --build-bottle "$formula"
