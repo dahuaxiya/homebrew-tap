@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-24.04]
+        os: [macos-15, macos-26, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -25,9 +25,12 @@ jobs:
           fi
           # Clone the checked-out revision, so a concurrent release cannot change the formula under test.
           brew tap dahuaxiya/tap "$GITHUB_WORKSPACE"
-          brew install --build-bottle dahuaxiya/tap/pelican-bench
-          brew test dahuaxiya/tap/pelican-bench
-          brew bottle --json --no-rebuild --root-url=https://github.com/dahuaxiya/homebrew-tap/releases/download/pelican-bench-0.7.0 dahuaxiya/tap/pelican-bench
+          formula=dahuaxiya/tap/pelican-bench
+          # Read the checked-out formula's version so bottles never point to a previous release.
+          version="$(brew info --json=v2 "$formula" | jq -er '.formulae[0].versions.stable')"
+          brew install --build-bottle "$formula"
+          brew test "$formula"
+          brew bottle --json --no-rebuild --root-url="https://github.com/dahuaxiya/homebrew-tap/releases/download/pelican-bench-$version" "$formula"
       - uses: actions/upload-artifact@v4
         with:
           name: bottle-${{ matrix.os }}
