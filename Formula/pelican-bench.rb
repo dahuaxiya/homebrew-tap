@@ -5,6 +5,13 @@ class PelicanBench < Formula
   sha256 "20e9d7ef5cd097d82f517612500e61a877f8b9bf3e1e71389c7508c4b88b5906"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/dahuaxiya/homebrew-tap/releases/download/pelican-bench-0.8.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "cea5d36fcd3dd6ae7b3ed202c579709f1baf8f46043a50361fdbcef6546f5433"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d070623cfdd420e0e6192649025bd3d61b0490df5cab185fd748150e8e67c7b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "67e66dc6aff7031f119461e103ac66b9e11d27a46b8dc1ee095d362da9dcd127"
+  end
+
   depends_on "python@3.13"
 
   # Brew invokes Python directly; npm keeps its own Node entry point in the same bundle.
